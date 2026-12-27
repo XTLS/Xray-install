@@ -350,7 +350,11 @@ judgment_parameters() {
       NO_RESTART='1'
       ;;
     *)
-      echo "$0: unknown option -- -"
+      if [[ "$1" =~ ^(-[[:alpha:]]|--[[:alpha:]][[:alnum:]_-]*)$ ]]; then
+        echo "error: Unknown option: $1"
+      else
+        echo "error: Unexpected argument. Use 'help' to see available actions and options."
+      fi
       return 1
       ;;
     esac
